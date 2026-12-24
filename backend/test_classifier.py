@@ -21,5 +21,10 @@ class ClassifierTests(unittest.TestCase):
                          {"category": "General", "priority": "Low"})
 
 
+    def test_partial_word_does_not_match(self):
+        self.assertEqual(classify_issue("Carpet", "Needs review"),
+                         {"category": "General", "priority": "Low"})
+
+
 if __name__ == "__main__":
     unittest.main()
