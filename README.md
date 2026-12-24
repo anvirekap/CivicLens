@@ -83,3 +83,13 @@ npm run build
 ```
 
 The backend stores data in a local SQLite database at `backend/civiclens.db` unless `DATABASE_URL` is set. Production should use a persistent PostgreSQL database.
+
+## Backend classifier tests
+
+From `backend/`, run:
+
+```bash
+python -m unittest test_classifier -v
+```
+
+These tests cover classification and priority rules, including partial-word false positives. They do not exercise the database or HTTP endpoints.
