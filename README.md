@@ -12,6 +12,14 @@ CivicLens is a community issue reporting dashboard built for WarriorHacks 2.0. R
 
 Urgency is calculated as 10 points for Low, 20 for Medium, or 30 for High priority, plus the report's confirmation count. Issues are ordered by urgency.
 
+## Spatial view
+
+The frontend also includes a MapLibre-based spatial view for exploring reports by geographic location. See [spatial view notes](frontend/src/spatial/README.md) for controls and implementation details.
+
+## Current limitations
+
+This is a hackathon prototype. Classification is keyword-based, browser-session confirmation limits are not enforced by the API, and status updates do not currently require authentication. Do not treat it as an official municipal reporting service.
+
 ## Requirements
 
 - Python 3.10 or newer
