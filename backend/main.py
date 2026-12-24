@@ -1,6 +1,6 @@
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 import os
 from typing import Literal
@@ -34,11 +34,11 @@ Base.metadata.create_all(bind=engine)
 
 
 class IssueCreate(BaseModel):
-    title: str
-    description: str
-    location: str
-    latitude: float
-    longitude: float
+    title: str = Field(min_length=1, max_length=200)
+    description: str = Field(min_length=1, max_length=5000)
+    location: str = Field(min_length=1, max_length=300)
+    latitude: float = Field(ge=-90, le=90)
+    longitude: float = Field(ge=-180, le=180)
 
 class IssueStatusUpdate(BaseModel):
     status: Literal["Open", "In Progress", "Resolved"]

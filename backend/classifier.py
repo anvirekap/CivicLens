@@ -1,28 +1,34 @@
+import re
+
+
 def classify_issue(title: str, description: str):
     text = f"{title} {description}".lower()
+
+    def contains(words):
+        return any(re.search(r"\b" + re.escape(word) + r"\b", text) for word in words)
 
     category = "General"
     priority = "Low"
 
-    if any(word in text for word in ["streetlight", "light", "dark", "unsafe"]):
+    if contains(["streetlight", "light", "dark", "unsafe"]):
         category = "Public Safety"
 
-    elif any(word in text for word in ["crosswalk", "intersection", "traffic", "car", "road safety"]):
+    elif contains(["crosswalk", "intersection", "traffic", "car", "road safety"]):
         category = "Road Safety"
 
-    elif any(word in text for word in ["wheelchair", "accessible", "accessibility", "ramp"]):
+    elif contains(["wheelchair", "accessible", "accessibility", "ramp"]):
         category = "Accessibility"
 
-    elif any(word in text for word in ["pothole", "sidewalk", "road damage", "damaged road"]):
+    elif contains(["pothole", "sidewalk", "road damage", "damaged road"]):
         category = "Infrastructure"
 
-    elif any(word in text for word in ["trash", "garbage", "litter", "waste"]):
+    elif contains(["trash", "garbage", "litter", "waste"]):
         category = "Sanitation"
 
-    if any(word in text for word in ["dangerous", "unsafe", "injury", "crash", "blocked"]):
+    if contains(["dangerous", "unsafe", "injury", "crash", "blocked"]):
         priority = "High"
 
-    elif any(word in text for word in ["broken", "damaged", "difficult", "large"]):
+    elif contains(["broken", "damaged", "difficult", "large"]):
         priority = "Medium"
 
     return {
